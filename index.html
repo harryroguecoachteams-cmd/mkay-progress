@@ -131,10 +131,11 @@ tr.det{display:none}tr.det.open{display:table-row}
 .dev{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .dev div{background:var(--soft);border-radius:12px;padding:12px}
 .dev b{display:block;font-size:24px}
-#onsite .two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#onsite .two,#ai .two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#aitbl td:first-child{word-break:break-word;min-width:120px}
 #cstbl td:first-child{word-break:break-word;min-width:120px}
 #onsite .dev{margin-top:4px}
-@media (max-width:760px){#onsite .two{grid-template-columns:1fr}#cstbl{table-layout:fixed}#cstbl th:nth-child(2){width:52px}#cstbl th:nth-child(4){width:88px}#cstbl td:first-child{min-width:0}#cstbl td:last-child{white-space:nowrap}}
+@media (max-width:760px){#onsite .two,#ai .two{grid-template-columns:1fr}#aitbl{table-layout:fixed}#aitbl th:nth-child(2),#aitbl th:nth-child(3){width:74px}#aitbl td:first-child{min-width:0}#cstbl{table-layout:fixed}#cstbl th:nth-child(2){width:52px}#cstbl th:nth-child(4){width:88px}#cstbl td:first-child{min-width:0}#cstbl td:last-child{white-space:nowrap}}
 .foot dt{font-weight:700;color:var(--ink2);margin-top:8px}.foot dd{margin:0;color:var(--muted);font-size:14px}
 @media (max-width:760px){th{white-space:normal;font-size:11px}.kpis{grid-template-columns:repeat(2,1fr)}.det-grid,.two{grid-template-columns:1fr}.hide-sm{display:none}th,td{padding:9px 5px;font-size:14px}
   .seg{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;width:100%}.seg button{border-radius:10px}.chart text{font-size:15px}
@@ -158,7 +159,7 @@ tr.det{display:none}tr.det.open{display:table-row}
     <div class="topr"><div class="btns"><a href="recap.html" class="recap-btn">Our year together</a><a href="#todo" class="todo-btn" id="todobtn" hidden>Your to-do <span class="n" id="todon"></span></a></div><div class="badge" id="upd"></div></div>
   </div>
   <nav class="toc" aria-label="Sections">
-    <a href="#short">In short</a><a href="#monthly">Month by month</a><a href="#ranks">Rankings</a><a href="#keywords">Keywords</a><a href="#pages">Pages</a><a href="#who">Who finds you</a><a href="#onsite" id="onsitenav" hidden>On your site</a><a href="#leads">Organic leads</a><a href="#detail">Every month</a>
+    <a href="#short">In short</a><a href="#monthly">Month by month</a><a href="#ranks">Rankings</a><a href="#keywords">Keywords</a><a href="#pages">Pages</a><a href="#ai">Google AI answers</a><a href="#who">Who finds you</a><a href="#onsite" id="onsitenav" hidden>On your site</a><a href="#leads">Organic leads</a><a href="#detail">Every month</a>
   </nav>
 
   <div class="card todo" id="todo" hidden><h2>Your to-do list <span class="prog" id="todoprog"></span></h2><div class="hint" id="todointro"></div><div class="bar"><i id="todobar"></i></div><ol id="todolist"></ol></div>
@@ -222,6 +223,17 @@ tr.det{display:none}tr.det.open{display:table-row}
     <button class="more" id="pgmore">Show more</button>
   </div>
 
+  <div class="card" id="ai">
+    <h2>You in Google's AI answers</h2>
+    <div class="hint" id="aihint"></div>
+    <div class="kpis" id="aikpis" style="margin-bottom:6px"></div>
+    <div class="two">
+      <div><h3>Month by month</h3><div class="seg" role="group" aria-label="Choose what to show" id="aiseg"><button data-a="v" aria-pressed="true">Times seen</button><button data-a="c" aria-pressed="false">Visitors</button></div><div id="aimonths"></div></div>
+      <div><h3>Pages the AI answers link to</h3><div class="tablewrap"><table id="aitbl"></table></div><button class="more" id="aimore">Show more</button></div>
+    </div>
+    <div class="note"><b>These are not extra visitors.</b> They are already counted in your Google totals above. Google shares AI numbers only from May 18, 2026, and it does not say which searches showed an AI answer. ChatGPT, Gemini and other AI apps are not included.</div>
+  </div>
+
   <div class="card" id="who">
     <h2>Who finds you</h2>
     <div class="hint" id="whohint"></div>
@@ -270,6 +282,7 @@ tr.det{display:none}tr.det.open{display:table-row}
       <dt>Searches on page 1</dt><dd>Different searches where your site showed in the top 10 results.</dd>
       <dt>Moving up</dt><dd>Searches where your position got better compared with the period before.</dd>
       <dt>Almost on page 1</dt><dd>Searches where you sit at position 11 to 20. A small improvement to the page can move these onto page 1, where most clicks happen.</dd>
+      <dt>Google's AI answers</dt><dd>AI Overviews (the AI text above the normal results) and AI Mode (Google's chat-style search). "Times seen" counts how often a link to your site was shown in one.</dd>
       <dt>Visits from search</dt><dd>In "What search visitors do on your site": visits that arrived from any search engine (Google, Bing, Yahoo and others), counted by Microsoft Clarity on your site. Bots and every other kind of visit are left out.</dd>
       <dt>This month</dt><dd>Google reports with a 2 to 3 day delay, so the current month is "so far". The pale bar shows where the month is heading at today's pace.</dd>
     </dl>
@@ -333,7 +346,7 @@ function render(d){
     k('Visitors from Google', fmt(last.clicks), last.clicks, prev.clicks) + k('Times seen on Google', fmt(last.views), last.views, prev.views) +
     k('Searches on page 1', fmt(last.top10), last.top10, prev.top10) + k('Average position', last.pos.toFixed(1), last.pos, prev.pos, true);
   $$('#monthly .seg button').forEach(b => b.onclick = () => { K = b.dataset.k; $$('#monthly .seg button').forEach(x => x.setAttribute('aria-pressed', x===b)); chart(); });
-  $$('#period button').forEach(b => b.onclick = () => { P = b.dataset.p; kwN = pgN = 15; $$('#period button').forEach(x => x.setAttribute('aria-pressed', x===b)); periodViews(); });
+  $$('#period button').forEach(b => b.onclick = () => { P = b.dataset.p; kwN = pgN = 15; aiN = 8; $$('#period button').forEach(x => x.setAttribute('aria-pressed', x===b)); periodViews(); });
   $$('#kwseg button').forEach(b => b.onclick = () => { V = b.dataset.v; kwN = 15; $$('#kwseg button').forEach(x => x.setAttribute('aria-pressed', x===b)); keywords(); });
   $('#kwmore').onclick = () => { kwN += 15; keywords(); };
   $('#pgmore').onclick = () => { pgN += 15; pagesT(); };
@@ -438,7 +451,27 @@ function bands(){
 function periodViews(){
   const p = D.periods[P];
   $('#rng').textContent = fdate(p.from) + ' to ' + fdate(p.to) + (P !== 'all' ? ', compared with the same number of days before' : '');
-  keywords(); pagesT(); who();
+  keywords(); pagesT(); aiT(); who();
+}
+let AK = 'v', aiN = 8;
+function aiT(){
+  const p = D.periods[P], A = p.ai; $('#ai').hidden = !A; if (!A) return;
+  const w = P==='all' ? 'since May 18' : P==='90' ? 'in the last 3 months' : 'in the last 28 days', cmp = A.pv !== null && A.pv !== undefined;
+  $('#aihint').textContent = `Google now writes an AI answer above many results (AI Overviews) and has a chat-style search (AI Mode). This is how often your pages were linked in them ${w}, and how many people clicked through to you.`;
+  const sh = (x, t) => t ? (x / t * 100 < 10 ? (x / t * 100).toFixed(1) : Math.round(x / t * 100)) + '%' : 'n/a';
+  const d = (a, b) => { const x = cmp ? pct(a, b) : null; return x === null ? w : `<span class="${x >= 0 ? 'up' : 'down'}">${x >= 0 ? '▲' : '▼'} ${Math.abs(x)}%</span> vs the ${P} days before`; };
+  const k = (l, v, s) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${s}</div></div>`;
+  $('#aikpis').innerHTML = k('Visitors from AI answers', fmt(A.c), d(A.c, A.pc)) + k('Times seen in AI answers', fmt(A.v), d(A.v, A.pv)) +
+    (P === 'all' ? k('People who clicked', sh(A.c, A.v), 'of the times you were seen') : k('Share of all Google visitors', sh(A.c, p.tot.clicks), `${fmt(A.c)} of ${fmt(p.tot.clicks)}`)) +
+    k('Pages linked in AI answers', fmt(A.npages), w);
+  const M = D.months.filter(m => m.ai);
+  const mon = () => { const max = Math.max(...M.map(m => m.ai[AK]), 1);
+    $('#aimonths').innerHTML = M.map(m => `<div class="hbar"><span>${mname(m.m).slice(0,3)}${m.partial ? ' (so far)' : m.ai.from !== m.from ? ' (from 18th)' : ''}</span><span class="t"><i style="width:${m.ai[AK] / max * 100}%"></i></span><span class="n">${fmt(m.ai[AK])}</span></div>`).join('') + `<div class="so">${AK === 'v' ? 'Times your site was shown in an AI answer.' : 'People who clicked from an AI answer to your site.'}</div>`; };
+  $$('#aiseg button').forEach(b => b.onclick = () => { AK = b.dataset.a; $$('#aiseg button').forEach(x => x.setAttribute('aria-pressed', x===b)); mon(); }); mon();
+  const rows = () => { $('#aitbl').innerHTML = `<thead><tr><th>Page</th><th>Visitors</th><th>Times seen</th>${cmp ? '<th class="hide-sm">Change</th>' : ''}</tr></thead><tbody>` +
+      A.pages.slice(0, aiN).map(g => `<tr><td class="l"><a href="${esc(g[0])}" target="_blank" rel="noopener">${esc(path(g[0]))}</a></td><td>${fmt(g[1])}</td><td>${fmt(g[2])}</td>${cmp ? `<td class="hide-sm" style="white-space:nowrap">${g[3] && g[2] / g[3] >= 10 ? `<span class="up">▲ ${Math.round(g[2] / g[3])} times</span>` : chg(g[2], g[3])}</td>` : ''}</tr>`).join('') + '</tbody>';
+    $('#aimore').style.display = A.pages.length > aiN ? '' : 'none'; };
+  $('#aimore').onclick = () => { aiN += 10; rows(); }; rows();
 }
 function kwList(){
   const p = D.periods[P], kw = p.kw.slice();
@@ -497,7 +530,7 @@ function onsite(){
       C.pages.slice(0, csN).map(g => `<tr><td class="l"><a href="https://travelwithmkay.co.ke${esc(encodeURI(g[0]))}" target="_blank" rel="noopener">${esc(g[0])}</a></td><td>${fmt(g[1])}</td><td class="hide-sm">${g[2] === null ? 'n/a' : g[2] + '%'}</td><td>${secs(g[3])}</td></tr>`).join('') + '</tbody>';
     $('#csmore').style.display = C.pages.length > csN ? '' : 'none'; };
   $('#csmore').onclick = () => { csN += 10; rows(); }; rows();
-  $('#csnote').innerHTML = `<b>Why this starts on ${day(C.from)}.</b> Clarity only keeps the last 3 days ready to download, so the numbers are now saved every day and this section grows from here. Earlier dates cannot be added.<br><br>
+  $('#csnote').innerHTML = `<b>Why this starts on ${day(C.from)}.</b> That is the first day Clarity recorded search visits on your site. Every day since then is included.<br><br>
     <b>Why this does not match the Google numbers above.</b> These visits include Bing, Yahoo and other search engines as well as Google, and Clarity counts in its own way. A visit also counts on every page it opened, so the page list can add up to a little more than the total.`;
 }
 
